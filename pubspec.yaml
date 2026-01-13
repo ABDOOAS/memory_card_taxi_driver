@@ -1,4 +1,4 @@
-name: memory_card_taxi_driver
+name: taxi_driver_memory_card
 description: "A simple and fun Memory Card / Matching Pairs Game built with Flutter."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.

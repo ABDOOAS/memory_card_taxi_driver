@@ -60,6 +60,9 @@ class _GameScreenState extends State<GameScreen> {
 
   void _setMaxWrongAnswers() {
     switch (widget.difficulty) {
+      case Difficulty.veryEasy:
+        maxWrongAnswers = 10; // Very Easy: 10 wrong answers allowed
+        break;
       case Difficulty.easy:
         maxWrongAnswers = 8; // Easy: 8 wrong answers allowed
         break;
@@ -68,6 +71,15 @@ class _GameScreenState extends State<GameScreen> {
         break;
       case Difficulty.hard:
         maxWrongAnswers = 5; // Hard: 5 wrong answers allowed
+        break;
+      case Difficulty.expert:
+        maxWrongAnswers = 4; // Expert: 4 wrong answers allowed
+        break;
+      case Difficulty.master:
+        maxWrongAnswers = 3; // Master: 3 wrong answers allowed
+        break;
+      case Difficulty.extreme:
+        maxWrongAnswers = 2; // Extreme: 2 wrong answers allowed
         break;
     }
   }
@@ -110,23 +122,39 @@ class _GameScreenState extends State<GameScreen> {
 
   int _getCardCount() {
     switch (widget.difficulty) {
+      case Difficulty.veryEasy:
+        return 12; // 3x4
       case Difficulty.easy:
         return 16; // 4x4
       case Difficulty.medium:
         return 20; // 4x5
       case Difficulty.hard:
         return 30; // 5x6
+      case Difficulty.expert:
+        return 36; // 6x6
+      case Difficulty.master:
+        return 42; // 6x7
+      case Difficulty.extreme:
+        return 56; // 7x8
     }
   }
 
   int _getCrossAxisCount() {
     switch (widget.difficulty) {
+      case Difficulty.veryEasy:
+        return 3;
       case Difficulty.easy:
         return 4;
       case Difficulty.medium:
         return 4;
       case Difficulty.hard:
         return 5;
+      case Difficulty.expert:
+        return 6;
+      case Difficulty.master:
+        return 6;
+      case Difficulty.extreme:
+        return 7;
     }
   }
 

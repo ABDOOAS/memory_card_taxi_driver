@@ -21,3 +21,4 @@ class AppColors {
   static const Color disabledText = Color(0xFF8C8F95);
 }
 
+
