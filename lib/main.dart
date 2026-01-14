@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import 'screens/splash_screen.dart';
-import 'constants/colors.dart';
 import 'services/admob_service.dart';
+import 'constants/colors.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
   // Initialize AdMob asynchronously (non-blocking)
   // Ad Unit IDs will be loaded from remote JSON config in splash screen
-  AdMobService.initialize().catchError((e) {
-    print('Error initializing AdMob: $e');
-    // Continue app execution even if AdMob fails
+  // Use unawaited to prevent blocking, but don't wait for it
+  Future.delayed(const Duration(milliseconds: 100), () {
+    AdMobService.initialize().catchError((e) {
+      print('Error initializing AdMob: $e');
+      // Continue app execution even if AdMob fails
+    });
   });
   
   runApp(const MyApp());

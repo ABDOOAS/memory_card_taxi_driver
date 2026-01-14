@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../models/card_model.dart';
-import '../constants/colors.dart';
 
 class CardWidget extends StatelessWidget {
   final CardModel card;
@@ -21,11 +20,11 @@ class CardWidget extends StatelessWidget {
         curve: Curves.easeInOut,
         decoration: BoxDecoration(
           color: card.isFlipped || card.isMatched
-              ? AppColors.cardBackground
-              : AppColors.secondary,
+              ? Colors.white
+              : Colors.blue.shade700,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: AppColors.cardBackground,
+            color: Colors.white,
             width: 2,
           ),
           boxShadow: [
@@ -52,7 +51,7 @@ class CardWidget extends StatelessWidget {
                             ? loadingProgress.cumulativeBytesLoaded /
                                 loadingProgress.expectedTotalBytes!
                             : null,
-                        color: AppColors.primary,
+                        color: Colors.purple.shade400,
                       ),
                     );
                   },
@@ -60,7 +59,7 @@ class CardWidget extends StatelessWidget {
                     return Center(
                       child: Icon(
                         Icons.error_outline,
-                        color: AppColors.disabledText,
+                        color: Colors.red.shade400,
                         size: 40,
                       ),
                     );
@@ -70,7 +69,7 @@ class CardWidget extends StatelessWidget {
             : Center(
                 child: Icon(
                   Icons.help_outline,
-                  color: Colors.white.withOpacity(0.9),
+                  color: Colors.white.withOpacity(0.7),
                   size: 40,
                 ),
               ),

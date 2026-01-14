@@ -1,7 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Internet permission for AdMob -->
     <uses-permission android:name="android.permission.INTERNET"/>
-    
     <application
         android:label="memory_card_taxi_driver"
         android:name="${applicationName}"
@@ -33,8 +31,7 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
-        
-        <!-- AdMob App ID - Replace with your actual AdMob App ID when ready -->
+        <!-- AdMob App ID -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-3940256099942544~3347511713"/>

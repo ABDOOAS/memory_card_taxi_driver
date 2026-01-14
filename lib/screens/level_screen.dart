@@ -24,6 +24,23 @@ class LevelScreen extends StatelessWidget {
     
     return Scaffold(
       backgroundColor: AppColors.mainBackground,
+      appBar: AppBar(
+        backgroundColor: AppColors.primary,
+        foregroundColor: Colors.white,
+        title: const Text(
+          'Memory Game',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios),
+          onPressed: () {
+            AdMobService.showInterstitialAd();
+            Navigator.pop(context);
+          },
+        ),
+      ),
       body: SafeArea(
         child: Column(
           children: [
@@ -39,31 +56,6 @@ class LevelScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        // Logo Container with shadow
-                        Center(
-                          child: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(25),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.1),
-                                  blurRadius: 20,
-                                  offset: const Offset(0, 10),
-                                ),
-                              ],
-                            ),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(25),
-                              child: Image.asset(
-                                'assets/logo.png',
-                                width: 200,
-                                height: 200,
-                                fit: BoxFit.contain,
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 25),
                         // Title with better styling
                         Center(
                           child: Container(
@@ -92,8 +84,7 @@ class LevelScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 35),
                         // Difficulty buttons with better spacing
-                        Center(
-                          child: _DifficultyButton(
+                        _DifficultyButton(
                           difficulty: Difficulty.veryEasy,
                           label: 'Very Easy',
                           gridSize: '3x4',
@@ -111,12 +102,10 @@ class LevelScreen extends StatelessWidget {
                               ),
                             );
                           },
-                          ),
                         ),
                         const SizedBox(height: 12),
-                        Center(
-                          child: _DifficultyButton(
-                            difficulty: Difficulty.easy,
+                        _DifficultyButton(
+                          difficulty: Difficulty.easy,
                           label: 'Easy',
                           gridSize: '4x4',
                           cardCount: '16 cards',
@@ -133,12 +122,10 @@ class LevelScreen extends StatelessWidget {
                               ),
                             );
                           },
-                          ),
                         ),
                         const SizedBox(height: 12),
-                        Center(
-                          child: _DifficultyButton(
-                            difficulty: Difficulty.medium,
+                        _DifficultyButton(
+                          difficulty: Difficulty.medium,
                           label: 'Medium',
                           gridSize: '4x5',
                           cardCount: '20 cards',
@@ -155,12 +142,10 @@ class LevelScreen extends StatelessWidget {
                               ),
                             );
                           },
-                          ),
                         ),
                         const SizedBox(height: 12),
-                        Center(
-                          child: _DifficultyButton(
-                            difficulty: Difficulty.hard,
+                        _DifficultyButton(
+                          difficulty: Difficulty.hard,
                           label: 'Hard',
                           gridSize: '5x6',
                           cardCount: '30 cards',
@@ -177,12 +162,10 @@ class LevelScreen extends StatelessWidget {
                               ),
                             );
                           },
-                          ),
                         ),
                         const SizedBox(height: 12),
-                        Center(
-                          child: _DifficultyButton(
-                            difficulty: Difficulty.expert,
+                        _DifficultyButton(
+                          difficulty: Difficulty.expert,
                           label: 'Expert',
                           gridSize: '6x6',
                           cardCount: '36 cards',
@@ -199,12 +182,10 @@ class LevelScreen extends StatelessWidget {
                               ),
                             );
                           },
-                          ),
                         ),
                         const SizedBox(height: 12),
-                        Center(
-                          child: _DifficultyButton(
-                            difficulty: Difficulty.master,
+                        _DifficultyButton(
+                          difficulty: Difficulty.master,
                           label: 'Master',
                           gridSize: '6x7',
                           cardCount: '42 cards',
@@ -221,12 +202,10 @@ class LevelScreen extends StatelessWidget {
                               ),
                             );
                           },
-                          ),
                         ),
                         const SizedBox(height: 12),
-                        Center(
-                          child: _DifficultyButton(
-                            difficulty: Difficulty.extreme,
+                        _DifficultyButton(
+                          difficulty: Difficulty.extreme,
                           label: 'Extreme',
                           gridSize: '7x8',
                           cardCount: '56 cards',
@@ -243,7 +222,6 @@ class LevelScreen extends StatelessWidget {
                               ),
                             );
                           },
-                          ),
                         ),
                         const SizedBox(height: 20),
                       ],

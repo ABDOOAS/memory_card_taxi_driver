@@ -440,21 +440,22 @@ class _GameScreenState extends State<GameScreen> {
     return Scaffold(
       backgroundColor: AppColors.mainBackground,
       appBar: AppBar(
+        backgroundColor: AppColors.primary,
+        foregroundColor: Colors.white,
         title: const Text(
           'Crazy Taxi Driver : memory game',
           style: TextStyle(
-            color: AppColors.mainText,
+            color: Colors.white,
             fontWeight: FontWeight.bold,
             fontSize: 16,
           ),
         ),
-        backgroundColor: AppColors.cardBackground,
         elevation: 2,
         actions: [
           IconButton(
-            icon: Icon(
+            icon: const Icon(
               Icons.refresh,
-              color: AppColors.secondary,
+              color: Colors.white,
             ),
             tooltip: 'Reset Game',
             onPressed: _resetGame,
